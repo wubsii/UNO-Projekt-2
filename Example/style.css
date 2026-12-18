@@ -1,0 +1,46 @@
+body { margin: 0; font-family: system-ui, sans-serif; background: #1b5e3a; color: #fff; }
+header { display: flex; gap: 1rem; align-items: center; padding: .5rem 1rem; background: #0f3d25; }
+header h1 { margin: 0; font-size: 1.4rem; flex: 1; }
+header a { color: #ffd54f; }
+button { cursor: pointer; padding: .4rem .9rem; border: 0; border-radius: 6px; font-weight: bold; }
+
+#nameForm { max-width: 320px; margin: 3rem auto; display: flex; flex-direction: column; gap: .5rem; }
+#nameForm input { padding: .5rem; font-size: 1rem; border-radius: 6px; border: 0; }
+.error { color: #ffab91; min-height: 1.2em; margin: 0; }
+
+#table { display: flex; justify-content: center; align-items: center; gap: 2rem; padding: 1.5rem; }
+.pile { display: flex; flex-direction: column; align-items: center; gap: .3rem; }
+.pile img { width: 90px; border-radius: 8px; box-shadow: 0 4px 10px #0006; }
+#drawPile { cursor: pointer; }
+#drawPile:hover { transform: translateY(-4px); }
+#info { display: flex; flex-direction: column; gap: .4rem; font-size: 1.1rem; }
+#colorDot { display: inline-block; width: 1.2rem; height: 1.2rem; border-radius: 50%; vertical-align: middle; border: 2px solid #fff; }
+#direction { font-size: 1.6rem; }
+#message { color: #ffd54f; min-height: 1.4em; }
+
+#players { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; padding: 0 1rem 1rem; }
+.player { background: #0003; border-radius: 10px; padding: .6rem; border: 3px solid transparent; transition: border-color .3s; }
+.player h3 { margin: 0 0 .4rem; font-size: 1rem; }
+.player.active { border-color: #ffd54f; box-shadow: 0 0 14px #ffd54f88; }
+.player.winner { border-color: #69f0ae; background: #69f0ae33; animation: pulse 1s infinite alternate; }
+.hand { display: flex; flex-wrap: wrap; }
+.hand img { width: 55px; margin-right: -12px; border-radius: 5px; transition: transform .15s; }
+.player.active .hand img { cursor: pointer; }
+.player.active .hand img:hover { transform: translateY(-10px); }
+
+.red { background: #e53935; } .blue { background: #1e88e5; }
+.green { background: #43a047; } .yellow { background: #fdd835; }
+
+#colorPicker { position: fixed; inset: 0; background: #000a; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .6rem; }
+#colorPicker[hidden] { display: none; }
+#colorPicker button { width: 70px; height: 70px; border-radius: 50%; }
+
+/* Animation when a card lands on the discard pile (requirement 16) */
+@keyframes drop { from { transform: scale(1.5) rotate(-20deg); opacity: 0; } to { transform: none; opacity: 1; } }
+.played { animation: drop .4s ease-out; }
+
+/* Animation for an invalid action (requirement 17) */
+@keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+.invalid { animation: shake .3s; }
+
+@keyframes pulse { to { box-shadow: 0 0 25px #69f0ae; } }

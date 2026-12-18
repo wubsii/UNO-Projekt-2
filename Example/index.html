@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Mini UNO</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Mini UNO</h1>
+    <a href="https://www.unorules.com/" target="_blank">Spielregeln</a>
+    <button id="newGameBtn">Neues Spiel</button>
+  </header>
+
+  <!-- Name form (requirements 1 + 2) -->
+  <form id="nameForm">
+    <h2>Spieler*innen</h2>
+    <input placeholder="Name 1"><input placeholder="Name 2">
+    <input placeholder="Name 3"><input placeholder="Name 4">
+    <p id="nameError" class="error"></p>
+    <button type="submit">Spiel starten</button>
+  </form>
+
+  <main id="game" hidden>
+    <section id="table">
+      <div class="pile">
+        <img id="drawPile" src="https://nowaunoweb.teaching.bernhardfuchs.at/Content/back.png" alt="Abhebestapel">
+        <span>Abheben</span>
+      </div>
+      <div class="pile">
+        <img id="topCard" alt="Ablagestapel">
+        <span>Ablage</span>
+      </div>
+      <div id="info">
+        <div>Farbe: <span id="colorDot"></span></div>
+        <div>Richtung: <span id="direction"></span></div>
+        <div id="message"></div>
+      </div>
+    </section>
+    <section id="players"></section>
+  </main>
+
+  <!-- Colour picker for wild cards -->
+  <div id="colorPicker" hidden>
+    <p>Farbe wählen:</p>
+    <button data-color="Red" class="red"></button>
+    <button data-color="Blue" class="blue"></button>
+    <button data-color="Green" class="green"></button>
+    <button data-color="Yellow" class="yellow"></button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
